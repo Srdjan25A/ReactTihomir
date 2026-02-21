@@ -1,38 +1,26 @@
-import { useEffect, useState } from 'react'
-import Navbar from './components/Navbar'
-import ListProductsComponent from './components/ListProductsComponent';
-import SingleProductComponent from './components/SingleProductComponent';
 
-  import { ToastContainer, toast } from 'react-toastify'
+import { ToastContainer, toast } from 'react-toastify'
+import TodoInputComponent from './components/TodoInputComponent'
+import TodoListComponent from './components/TodoListComponent'
+import { useEffect,useState } from 'react'
+
+
 function App() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [allProducts, setAllProducts] = useState([]);
+  //smesti sve todo
+  const [todoItems, setTodoItems] = useState([])
 
-  useEffect(() =>{
-    
-    //JA ZELIM PODATKE KAD SE POKRENE KOMPONENTA
-    fetch('https://dummyjson.com/products')
-        .then(res => res.json())
-        .then((data) => {
-          setAllProducts(data.products)
-          setIsLoading(true);
-        });
-
-  }, []);
-
-
+  useEffect(()=>{
+    console.log(todoItems);
+  }, [todoItems])
   return (
-    <>
-      <h1>Radii</h1>
-      <ToastContainer/>
-      {/*<div className='flex flex-wrap items-center justify-center gap-[20px]'>
-        {isLoading ? allProducts.map((product) => {
-          return <ListProductsComponent key={product.id} product={product}/>
-        }) : <h2>Loading....</h2>}  
-      </div>*/}
-      <SingleProductComponent/>
-     </>
+    <div className="container mx-auto flex flex-col items-center justify-center">
+        <h1 className="text-[60px] text-green-600 font-extrabold my-[30px]">LO DO APP</h1>
+        <TodoInputComponent todoItems={todoItems} setTodoItems={setTodoItems}/>
+        <TodoListComponent todoItems={todoItems} setTodoItems={setTodoItems}/>
+
+
+        <ToastContainer/>
+    </div>
   )
 }
-
 export default App
