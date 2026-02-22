@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+.mainBlue{
+    color: #006989;
+
+}
+.mainOrange{
+    color: #E88D67;
+}
+.mainGray{
+    color: #F3F7EC;
+}
